@@ -1,0 +1,177 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kalkulator Struktur Baja Jembatan</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1e5470"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
+<meta name="claude:search" content="SimpulBaja, kalkulator interaktif struktur baja jembatan: batang tekan, sambungan baut, dan las sudut menurut SNI 9393:2025. Isi angka, lihat rumus dan hasil, lalu unduh laporan PDF, Word, Excel, atau CSV.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#b9ddef;--card:#e3f3fc;--ink:#12384a;--mute:#3f6172;--line:#8fc9dc;--soft:#c8eaec;--accent:#34729c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d222c;--card:#143140;--ink:#e3f3fa;--mute:#9dc0d0;--line:#2a5366;--soft:#1e465b;--accent:#6cb1da}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d222c;--card:#143140;--ink:#e3f3fa;--mute:#9dc0d0;--line:#2a5366;--soft:#1e465b;--accent:#6cb1da}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Barlow,sans-serif}
+h1,h2,h3{font-family:'Barlow Semi Condensed',sans-serif;line-height:1.15;margin:0}
+header{background:#1e5470 linear-gradient(#ffffff12 1px,transparent 1px) 0 0/24px 24px;color:#fff;padding:28px 16px 0}header{background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px)}.stripe{height:8px;background:repeating-linear-gradient(-45deg,#6ec1d1 0 12px,#1e5470 12px 24px)}
+.card h2{border-bottom:3px double var(--line);padding-bottom:6px}header>div,main{max-width:1060px;margin:auto}header h1{font-size:clamp(28px,6vw,44px)}header p{color:#c8eaec;margin:6px 0 14px}
+header svg{display:block;width:100%;fill:none;stroke:#6ec1d1;stroke-width:2}
+nav{position:sticky;top:env(safe-area-inset-top,0);z-index:2;background:#34729c;display:flex;justify-content:center;flex-wrap:wrap}
+nav button{background:none;border:0;color:#fff;font:600 15px Barlow;padding:12px 16px;cursor:pointer;border-bottom:4px solid transparent}nav button[aria-selected=true]{background:#1e5470;border-color:#6ec1d1}
+main{padding:20px 16px 40px}.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}.card h2{font-size:21px;margin-bottom:10px;color:var(--accent)}
+label{display:grid;grid-template-columns:1fr 130px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}label small{display:block;color:var(--mute)}
+input{width:100%;font:600 16px Barlow;padding:8px;border:1px solid #6cb1da;border-radius:6px;background:var(--soft);color:var(--ink)}
+:focus-visible{outline:3px solid #6ec1d1;outline-offset:1px}
+.btn{background:#34729c;color:#fff;border:0;border-radius:6px;padding:10px 16px;font:600 15px Barlow;cursor:pointer;margin:6px 6px 0 0}
+.verdict{border-radius:10px;padding:16px;margin-bottom:14px;color:#fff;background:#4d6c7c}.verdict.ok{background:#17705b}.verdict.no{background:#a63d36}.verdict h2{font-size:30px}
+.bar{height:8px;background:#ffffff40;border-radius:4px;margin-top:8px}.bar i{display:block;height:100%;background:#fff;border-radius:4px}
+.step{padding:10px 0;border-bottom:1px solid var(--line)}.step div:first-child{display:flex;justify-content:space-between;gap:10px;font-weight:600}.step code{display:block;font:13px/1.6 Barlow;color:var(--mute);overflow-wrap:anywhere}
+.warn{color:#c4453d;font-weight:600}footer{font-size:13px;color:var(--mute)}
+input[type=range]{grid-column:1/-1;padding:0;background:none;border:0;accent-color:#34729c}
+.verdict{text-align:center}.verdict svg path{transition:transform .35s}
+nav button[data-s=ok]::after,nav button[data-s=no]::after{content:' ✔';color:#c8eaec}nav button[data-s=no]::after{content:' ✘';color:#ffd0c9}
+.cap{display:grid;grid-template-columns:1fr auto;padding-top:12px}.cap div{grid-column:1/-1;position:relative;height:14px;background:var(--soft);border-radius:4px}.cap i{display:block;height:100%;background:#34729c;border-radius:4px;transition:width .35s}.cap i.bad{background:#c4453d}.cap u{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--ink)}
+figure{background:var(--soft);border-radius:8px;padding:8px}.load{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{text-align:center;background:var(--bg) linear-gradient(#34729c1f 1px,transparent 1px) 0 0/26px 26px;background-image:linear-gradient(#34729c1f 1px,transparent 1px),linear-gradient(90deg,#34729c1f 1px,transparent 1px)}
+.card{border-top:6px solid #34729c}.grid .card:first-child{border-top-color:#1e5470}
+label{grid-template-columns:1fr;justify-items:center;gap:4px}label input{max-width:240px;text-align:center}input[type=range]{grid-column:auto}
+.step div:first-child{flex-direction:column;align-items:center;gap:0}.cap{grid-template-columns:1fr;justify-items:center}.cap div{justify-self:stretch}
+.ill{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}figure{margin:0;text-align:center}figure svg{width:100%;max-height:270px}figcaption{font-size:13px;color:var(--mute)}figure text{fill:var(--ink);font:600 12px Barlow}.dim,.cut,.load,.weld,.bar0{fill:none;stroke:var(--accent);stroke-width:1.3}.cut{stroke-width:2;stroke-dasharray:6 4}.load{stroke:var(--ink);stroke-width:3}.weld{stroke:#1e5470;stroke-width:2}.bar0{stroke-width:8;stroke-opacity:.45}
+@media(max-width:480px){nav button{flex:1 1 50%;padding:10px 4px}main{padding:12px 10px 32px}header{padding-top:18px}}
+</style></head><body>
+<header><div><h1>SimpulBaja</h1><p>Hitung batang dan sambungan jembatan baja.</p>
+<svg viewBox="0 0 600 120" style="height:110px" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path fill="#6ec1d1" fill-opacity=".35" stroke="none" d="M110 72h24l8 40h-40zM466 72h24l8 40h-40z"/><path d="M20 72H580M20 66H580M80 66L130 18H470L520 66M130 18L170 66L210 18L250 66L300 18L350 66L390 18L430 66L470 18M545 66V8H470M545 8l20 58M490 8v22m-5 0h10"/><path stroke="#c8eaec" d="M0 112q15-7 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0"/><g fill="#c8eaec"><circle cx="130" cy="18" r="3"/><circle cx="210" cy="18" r="3"/><circle cx="300" cy="18" r="3"/><circle cx="390" cy="18" r="3"/><circle cx="470" cy="18" r="3"/></g></svg></div></header>
+<div class="stripe" aria-hidden="true"></div>
+<nav role="tablist"></nav>
+<main><div id="view"></div><footer>Basis rumus: SNI 9393:2025 (tercatat berstatus “Proses” pada Laporan Kinerja BSN 2025). Untuk latihan kuliah; desain aktual harus diverifikasi terhadap standar yang berlaku.</footer></main>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="lib/jspdf.plugin.autotable.min.js"></script>
+<script src="lib/xlsx.bundle.js"></script>
+<script src="lib/index.umd.js"></script>
+<script>
+const P=s=>s.split(';').map(x=>x.split('|'));
+const M={
+tekan:{t:'Batang tekan',note:'Profil I simetris nonlangsing, tekuk lentur sumbu x/y. Tekuk torsional tidak dihitung.',
+in:P('Pu|Gaya tekan terfaktor, Pu|kN|500;Ag|Luas bruto, Ag|mm²|4678;Fy|Tegangan leleh, Fy|MPa|240;E|Modulus elastisitas, E|MPa|200000;Lx|Panjang Lx|mm|3500;Ly|Panjang Ly|mm|3500;Kx|Faktor Kx||1;Ky|Faktor Ky||1;rx|Jari-jari girasi rx|mm|124;ry|Jari-jari girasi ry|mm|32.9;lim|Batas KL/r||120;pc|Faktor φc||0.85'),
+run(v,S){const a={};for(const k of['x','y']){const K=v['K'+k],L=v['L'+k],r=v['r'+k];
+const s=S(`KL/r sumbu ${k}`,`K${k}·L${k} / r${k}`,`${K}×${L} / ${r}`,K*L/r,'','§9.3');
+if(k=='x')var Po=S('Po','Fy·Ag / 1000',`${v.Fy}×${v.Ag}/1000`,v.Fy*v.Ag/1000,'kN','§9.4.1.1');
+const Fe=S(`Fe,${k}`,'π²E / (KL/r)²',`π²×${v.E} / ${f(s)}²`,Math.PI**2*v.E/s**2,'MPa','Eq. 31');
+const Pe=S(`Pe,${k}`,'Fe·Ag / 1000',`${f(Fe)}×${v.Ag}/1000`,Fe*v.Ag/1000,'kN','Eq. 31');
+const q=S(`Po/Pe,${k}`,'Po / Pe',`${f(Po)} / ${f(Pe)}`,Po/Pe,'','§9.4.1.1');
+const F=S(`Fcr,${k}`,q<=2.25?'0,658^(Po/Pe)·Fy (Po/Pe ≤ 2,25)':'0,877·Fe (Po/Pe > 2,25)',q<=2.25?`0,658^${f(q)}×${v.Fy}`:`0,877×${f(Fe)}`,q<=2.25?.658**q*v.Fy:.877*Fe,'MPa','Eq. 30');
+a[k]={s,c:S(`φcPn,${k}`,'φc·Fcr·Ag / 1000',`${v.pc}×${f(F)}×${v.Ag}/1000`,v.pc*F*v.Ag/1000,'kN','§9.2.1')}}
+const s=S('KL/r maksimum','max(x, y)',`max(${f(a.x.s)}; ${f(a.y.s)})`,Math.max(a.x.s,a.y.s),'','§9.3');
+const c=S('Kapasitas rencana φcPn','min(φcPn,x ; φcPn,y)',`min(${f(a.x.c)}; ${f(a.y.c)})`,Math.min(a.x.c,a.y.c),'kN','§9.2.1');
+const R=S('Rasio Pu/φcPn','Pu / φcPn',`${v.Pu} / ${f(c)}`,v.Pu/c,'','');
+return{caps:[['Tekuk sumbu x',a.x.c],['Tekuk sumbu y',a.y.c]],R,ok:R<=1&&s<=v.lim,info:`Sumbu pengontrol: ${a.x.c<=a.y.c?'x':'y'}`,checks:[[`Kelangsingan KL/r ≤ ${v.lim}`,s<=v.lim],['Kekuatan tekan Pu ≤ φcPn',R<=1]]}}},
+baut:{t:'Sambungan baut',note:'2 kolom × nr baris, geser tunggal, beban konsentris, lubang standar, tanpa stagger.',
+in:P('Pu|Gaya tarik terfaktor, Pu|kN|340;d|Diameter baut, d|mm|20;Ab|Luas bruto baut, Ab|mm²|314;Fub|Kuat tarik baut, Fub|MPa|830;Ns|Bidang geser, Ns||1;dh|Diameter lubang, dh|mm|22;t|Tebal pelat, t|mm|6;Fy|Tegangan leleh pelat, Fy|MPa|248;Fu|Kuat tarik pelat, Fu|MPa|410;b|Lebar pelat, b|mm|250;g|Jarak kolom baut, g|mm|100;e|Jarak tepi ujung, e|mm|50;p|Jarak baris, p|mm|62;nr|Jumlah baris, nr||2;emin|Jarak tepi minimum (Tabel 19)|mm|26;cv|Koefisien geser baut||0.45;ps|Faktor φs||0.8;pbb|Faktor φbb||0.8;pbs|Faktor φbs||0.8;py|Faktor φy||0.9;pu|Faktor φu||0.75;U|Faktor shear lag, U||1;Ubs|Faktor Ubs||1;Rp|Faktor Rp||1'),
+run(v,S){const{d,t,Fu,Fy,dh,nr}=v,n=S('Jumlah baut','2·nr',`2×${nr}`,2*nr,'buah','Geometri');
+const Rn=S('Kuat geser per baut, Rn','0,45·Ab·Fub·Ns / 1000',`${v.cv}×${v.Ab}×${v.Fub}×${v.Ns}/1000`,v.cv*v.Ab*v.Fub*v.Ns/1000,'kN','Eq. 381');
+const r=S('φRn per baut','φs·Rn',`${v.ps}×${f(Rn)}`,v.ps*Rn,'kN','§13.2.7');
+S('Baut minimum dari geser','⌈Pu / φRn⌉',`⌈${v.Pu}/${f(r)}⌉`,Math.ceil(v.Pu/r),'buah','');
+const Vg=S('Geser baut kelompok','n·φRn',`${n}×${f(r)}`,n*r,'kN','§13.2.7');
+const Le=S('Jarak bebas ujung, Lc,e','e − dh/2',`${v.e}−${dh}/2`,v.e-dh/2,'mm','§13.2.9'),Lp=S('Jarak bebas antarlubang, Lc,p','p − dh',`${v.p}−${dh}`,v.p-dh,'mm','§13.2.9');
+const br=(N,L)=>S(N,L>=2*d?'2,4·d·t·Fu / 1000 (Lc ≥ 2d)':'1,2·Lc·t·Fu / 1000 (Lc < 2d)',L>=2*d?`2,4×${d}×${t}×${Fu}/1000`:`1,2×${f(L)}×${t}×${Fu}/1000`,(L>=2*d?2.4*d:1.2*L)*t*Fu/1000,'kN','Eq. 383–384');
+const a=br('Tumpu baut ujung',Le),c=br('Tumpu baut interior',Lp);
+const a2=S('Tumpu ujung terbatasi','min(tumpu ujung; Rn)',`min(${f(a)}; ${f(Rn)})`,Math.min(a,Rn),'kN','§13.2.9'),c2=S('Tumpu interior terbatasi','min(tumpu interior; Rn)',`min(${f(c)}; ${f(Rn)})`,Math.min(c,Rn),'kN','§13.2.9');
+const B=S('Tumpu rencana kelompok','φbb·(2·Rujung + 2·(nr−1)·Rint)',`${v.pbb}×(2×${f(a2)}+2×${nr-1}×${f(c2)})`,v.pbb*(2*a2+2*(nr-1)*c2),'kN','§13.2.9');
+const Ag=S('Luas bruto pelat, Ag','b·t',`${v.b}×${t}`,v.b*t,'mm²','§13.5.2'),An=S('Luas neto, An','(b − 2dh)·t',`(${v.b}−2×${dh})×${t}`,(v.b-2*dh)*t,'mm²','§13.5.2');
+const Ae=S('Luas efektif neto, Ae','min(U·An ; 0,85Ag)',`min(${v.U}×${An}; 0,85×${Ag})`,Math.min(v.U*An,.85*Ag),'mm²','§13.5.2');
+const Y=S('Leleh bruto pelat','φy·Fy·Ag / 1000',`${v.py}×${Fy}×${Ag}/1000`,v.py*Fy*Ag/1000,'kN','§13.5.2'),Fr=S('Fraktur neto pelat','φu·Fu·Ae / 1000',`${v.pu}×${Fu}×${f(Ae)}/1000`,v.pu*Fu*Ae/1000,'kN','§13.5.2');
+const Lg=S('Panjang geser blok, Lg','e + (nr−1)·p',`${v.e}+${nr-1}×${v.p}`,v.e+(nr-1)*v.p,'mm','§13.4'),Avg=S('Avg','2·Lg·t',`2×${Lg}×${t}`,2*Lg*t,'mm²','Eq. 397'),Avn=S('Avn','2·(Lg − (nr−0,5)·dh)·t',`2×(${Lg}−${nr-.5}×${dh})×${t}`,2*(Lg-(nr-.5)*dh)*t,'mm²','§8.3'),At=S('Atn','(g − dh)·t',`(${v.g}−${dh})×${t}`,(v.g-dh)*t,'mm²','Eq. 397');
+const G=(N,F,A)=>S(N,'φbs·Rp·(0,58·F·Av + Ubs·Fu·Atn)/1000',`${v.pbs}×${v.Rp}×(0,58×${F}×${f(A)}+${v.Ubs}×${Fu}×${At})/1000`,v.pbs*v.Rp*(.58*F*A+v.Ubs*Fu*At)/1000,'kN','Eq. 397');
+const g1=G('Geser blok (fraktur: Fu, Avn)',Fu,Avn),g2=G('Geser blok (leleh: Fy, Avg)',Fy,Avg);
+const Gb=S('Kuat geser blok','min(fraktur; leleh)',`min(${f(g1)}; ${f(g2)})`,Math.min(g1,g2),'kN','Eq. 397');
+const L=[['Geser baut',Vg],['Tumpu lubang',B],['Leleh bruto pelat',Y],['Fraktur neto pelat',Fr],['Geser blok',Gb]],m=L.reduce((a,b)=>b[1]<a[1]?b:a);
+S('Kapasitas sambungan, Rr','minimum 5 mode',L.map(x=>f(x[1])).join(' ; '),m[1],'kN','§13');const R=S('Rasio Pu/Rr','Pu / Rr',`${v.Pu} / ${f(m[1])}`,v.Pu/m[1],'','');
+return{caps:L,R,ok:R<=1,info:`Mode pengontrol: ${m[0]}`,checks:[['Kekuatan Pu ≤ Rr',R<=1],['Jarak baris p ≥ 3d',v.p>=3*d],['Jarak kolom g ≥ 3d',v.g>=3*d],['Jarak tepi e ≥ e_min',v.e>=v.emin]]}}},
+las:{t:'Sambungan las',note:'Dua garis las sudut memanjang simetris, beban aksial konsentris statik.',
+in:P('Pu|Gaya terfaktor, Pu|kN|310;L|Panjang las tersedia per garis, L|mm|130;w|Ukuran kaki las, w|mm|6;t|Tebal tertipis, t|mm|10;Fy|Tegangan leleh, Fy|MPa|248;Fu|Kuat tarik, Fu|MPa|410;X|Kuat logam las, FEXX|MPa|410;pe|Faktor φe2||0.8;pv|Faktor φv||0.9;pvu|Faktor φvu||0.8;k|Faktor throat||0.707;Rp|Faktor Rp||1'),
+run(v,S){const{Pu,L,w,t,Fy,Fu,X}=v;
+const a=S('Throat efektif, a','0,707·w',`${v.k}×${w}`,v.k*w,'mm','§13.3.3'),A=S('Luas efektif las, Awe','2·L·a',`2×${L}×${f(a)}`,2*L*a,'mm²','§13.3.3');
+const W=S('Ketahanan logam las','0,6·φe2·FEXX·Awe / 1000',`0,6×${v.pe}×${X}×${f(A)}/1000`,.6*v.pe*X*A/1000,'kN','Eq. 396');
+const Av=S('Luas geser logam dasar, Avg = Avn','2·L·t',`2×${L}×${t}`,2*L*t,'mm²','Eq. 398–399');
+const Y=S('Leleh geser logam dasar','φv·0,58·Fy·Avg / 1000',`${v.pv}×0,58×${Fy}×${Av}/1000`,v.pv*.58*Fy*Av/1000,'kN','Eq. 398'),F=S('Fraktur geser logam dasar','φvu·0,58·Rp·Fu·Avn / 1000',`${v.pvu}×0,58×${v.Rp}×${Fu}×${Av}/1000`,v.pvu*.58*v.Rp*Fu*Av/1000,'kN','Eq. 399');
+const m=S('Ketahanan sambungan, Rr','min(las; leleh; fraktur)',`min(${f(W)}; ${f(Y)}; ${f(F)})`,Math.min(W,Y,F),'kN','§13.5.3');
+const l1=S('L perlu (logam las)','Pu·1000 / (2·0,6·φe2·FEXX·a)',`${Pu}×1000/(2×0,6×${v.pe}×${X}×${f(a)})`,Pu*1000/(1.2*v.pe*X*a),'mm','Eq. 396'),l2=S('L perlu (leleh dasar)','Pu·1000 / (2·φv·0,58·Fy·t)',`${Pu}×1000/(2×${v.pv}×0,58×${Fy}×${t})`,Pu*1000/(2*v.pv*.58*Fy*t),'mm','Eq. 398'),l3=S('L perlu (fraktur dasar)','Pu·1000 / (2·φvu·0,58·Rp·Fu·t)',`${Pu}×1000/(2×${v.pvu}×0,58×${v.Rp}×${Fu}×${t})`,Pu*1000/(2*v.pvu*.58*v.Rp*Fu*t),'mm','Eq. 399');
+const lp=S('L perlu pengontrol','max(tiga nilai)',`max(${f(l1)}; ${f(l2)}; ${f(l3)})`,Math.max(l1,l2,l3),'mm',''),lm=S('L minimum','max(4w ; 38)',`max(4×${w}; 38)`,Math.max(4*w,38),'mm','§13.3.5'),wm=S('Ukuran las minimum','t ≤ 19 → 6 ; t > 19 → 8',`t = ${t}`,t<=19?6:8,'mm','Tabel 23');
+const R=S('Rasio Pu/Rr','Pu / Rr',`${Pu} / ${f(m)}`,Pu/m,'','');const c1=w>=wm&&w<=t,c2=L>=Math.max(lp,lm);
+return{caps:[['Logam las',W],['Leleh geser dasar',Y],['Fraktur geser dasar',F]],R,ok:R<=1&&c1&&c2,info:`L perlu tiap garis: ${f(Math.max(lp,lm))} mm`,checks:[['Kekuatan Pu ≤ Rr',R<=1],['Ukuran minimum ≤ w ≤ t',c1],['Panjang tersedia cukup',c2]]}}}};
+const f=x=>Number(x).toLocaleString('id-ID',{maximumFractionDigits:3,useGrouping:false}),$=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const V={},id={Nama:'',NIM:'',Kelas:'1B TPJJ',Proyek:'Tugas Struktur Baja Jembatan 1'};let tab='tekan',dl=null;
+for(const k in M)V[k]=Object.fromEntries(M[k].in.map(i=>[i[0],i[3]]));
+function calc(k){const v={},bad=[];for(const[n,l]of M[k].in){const x=V[k][n]===''?NaN:+V[k][n];v[n]=x;if(!(x>0))bad.push(l)}
+if(k=='baut'&&v.nr&&!Number.isInteger(v.nr))bad.push('Jumlah baris harus bulat');if(bad.length)return{bad};
+const steps=[],r=M[k].run(v,(n,rm,sub,val,u,ref)=>(steps.push([n,rm,sub.replace(/\./g,','),f(val)+(u?' '+u:''),ref]),val));
+return steps.every(s=>!/NaN|∞|^-/.test(s[3]))?{...r,steps}:{bad:['Geometri tidak valid (ada luas/panjang negatif)']}}
+const KEY=/^(KL\/r sumbu|φcPn|Kapasitas|Rasio|φRn per baut|Geser baut kelompok|Tumpu rencana|Leleh bruto|Fraktur neto|Kuat geser blok|Ketahanan|Leleh geser|Fraktur geser|L perlu pengontrol)/;
+const step=s=>`<div class="step"><div><span>${s[0]}</span><span>${s[3]}</span></div><code>${s[1]}<br>= ${s[2]}<br>${s[4]}</code></div>`;
+function draw(k){const n=x=>+V[k][x]>0?+V[k][x]:+M[k].in.find(i=>i[0]==x)[3];
+const T=(x,y,s,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}">${s}</text>`,R=(x,y,w,h,c='#c8eaec')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" stroke="#1e5470" stroke-width="1.5"/>`,L=(d,c='dim')=>`<path class="${c}" d="${d}"/>`;
+const D=(x,y,X,s)=>L(`M${x} ${y}H${X}M${x} ${y-4}v8M${X} ${y-4}v8`)+T((x+X)/2,y-5,s);
+const P=(x,y,d)=>L(`M${x} ${y}h${38*d}m${-8*d} -5l${8*d} 5l${-8*d} 5`,'load')+T(x+19*d,y-9,'Pu');
+const S=(title,body)=>`<figure><svg viewBox="0 0 360 230" role="img" aria-label="${title}">${body}</svg><figcaption>${title}</figcaption></figure>`;
+let a,b;
+if(k=='baut'){const nr=Math.min(Math.round(n('nr'))||1,12),p=n('p'),e=n('e'),g=n('g'),w=n('b'),h=n('dh')/2,s=Math.min(230/(e+(nr-1)*p+50),140/w),x1=330,y=115,X=i=>x1-(e+i*p)*s,x0=X(nr-1)-40*s,y1=y-g*s/2,y2=y+g*s/2,l=X(nr-1);
+let holes='';for(let i=0;i<nr;i++)for(const yy of[y1,y2])holes+=`<circle cx="${X(i)}" cy="${yy}" r="${h*s}" fill="#6cb1da" stroke="#1e5470" stroke-width="2"/>`+L(`M${X(i)-6} ${yy}h12M${X(i)} ${yy-6}v12`);
+a=S('Tampak atas: susunan baut dan jalur geser blok (putus-putus)',R(x0,y-w*s/2,x1-x0,w*s)+L(`M${x1} ${y1}H${l}V${y2}H${x1}`,'cut')+holes+D(X(0),y-w*s/2-8,x1,'e = '+e)+(nr>1?D(X(1),y-w*s/2-26,X(0),'p = '+p):'')+L(`M${x0-10} ${y1}V${y2}`)+T(x0-14,y+4,'g = '+g,'end')+T((x0+x1)/2,y+w*s/2+18,'b = '+w+' mm')+P(x0-2,y+40,-1));
+b=S('Penampang: baut geser tunggal',R(30,115,215,24)+R(115,91,215,24,'#d1ecff')+R(163,72,34,19,'#34729c')+R(171,91,18,48,'#34729c')+R(163,139,34,19,'#34729c')+R(167,158,26,12,'#1e5470')+L('M100 115H260','cut')+T(262,142,'bidang geser','start')+T(180,62,'d = '+n('d')+' mm')+T(70,158,'t = '+n('t')+' mm')+P(70,127,-1)+P(290,103,1))}
+else if(k=='las'){const w=n('w'),t=n('t'),len=n('L');let teeth='';for(let x=132;x<250;x+=9)teeth+=`M${x} 70l6 10M${x} 150l6 10`;
+a=S('Tampak atas: dua garis las memanjang',R(130,45,200,140,'#d1ecff')+R(45,80,205,70)+R(130,70,120,10,'#6ec1d1')+R(130,150,120,10,'#6ec1d1')+L(teeth,'weld')+D(130,32,250,'L = '+len+' mm')+P(45,115,-1)+P(312,115,1));
+b=S('Penampang las sudut',R(50,150,260,45,'#d1ecff')+R(100,35,60,115)+`<path d="M160 150V70Q228 82 240 150Z" fill="#34729c"/>`+'<path d="M160 150L200 110M160 70L240 150" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/>'+D(160,170,240,'w = '+w+' mm')+T(152,112,'w','end')+T(228,95,'a = '+f(n('k')*w)+' mm','start')+T(130,28,'pelat')+T(180,215,'logam dasar, t = '+t+' mm'))}
+else{a=S('Penampang profil I dan sumbu tekuk',R(105,35,150,22)+R(170,57,20,116)+R(105,173,150,22)+L('M70 115H290M180 12V218','cut')+T(298,119,'x','start')+T(190,18,'y','start')+T(180,226,'Ag = '+f(n('Ag'))+' mm²'));
+b=S('Batang tekan dan bentuk tekuk',L('M180 45V185','bar0')+L('M180 45Q250 115 180 185','cut')+L('M180 45l-14-16h28zM180 185l-14 16h28z')+L('M180 2v24m-5-8l5 8l5-8M180 228v-24m-5 8l5-8l5 8','load')+T(195,18,'Pu','start')+T(195,224,'Pu','start')+T(228,119,'K·Lx = '+f(n('Kx')*n('Lx'))+' mm','start')+T(150,119,'L = '+n('Lx')+' mm','end'))}
+return a+b}
+function slider(k,n,u){if(n=='E'||(!u&&n!='nr'))return'';const d=+M[k].in.find(i=>i[0]==n)[3],nr=n=='nr';return`<input type="range" aria-label="Geser ${n}" data-n="${n}" min="${nr?1:Math.round(d*.25)}" max="${nr?8:Math.round(d*2)}" step="${nr?1:d%1?.1:1}" value="${esc(V[k][n])}">`}
+function gauge(x){const a=Math.min(x,1.5)/1.5*180;return`<svg viewBox="0 0 200 112" width="200" role="img" aria-label="Meteran rasio ${f(x)}"><g fill="none" stroke-width="16"><path stroke="#ffffff55" d="M20 100A80 80 0 0 1 180 100"/><path stroke="#c8eaec" d="M20 100A80 80 0 0 1 140 30.7"/></g><path d="M100 100H36" stroke="#fff" stroke-width="4" stroke-linecap="round" style="transform:rotate(${a}deg);transform-origin:100px 100px"/><circle cx="100" cy="100" r="7" fill="#fff"/></svg><div>Batas aman: rasio ≤ 1,0</div>`}
+function bars(r){const Pu=+V[tab].Pu,top=Math.max(Pu,...r.caps.map(c=>c[1])),low=Math.min(...r.caps.map(c=>c[1]));return`<div class="card"><h2>Kapasitas dibanding gaya Pu</h2><small>Garis tegak = Pu (${f(Pu)} kN). Batang yang tidak mencapai garis berarti tidak kuat.</small>${r.caps.map(([n,c])=>`<div class="cap"><span>${n}${c==low?' (pengontrol)':''}</span><b>${f(c)} kN</b><div><i class="${c<Pu?'bad':''}" style="width:${c/top*100}%"></i><u style="left:${Pu/top*100}%"></u></div></div>`).join('')}</div>`}
+const WF='H 100x100x6x8,2190,41.8,24.7;H 125x125x6.5x9,3031,52.9,31.1;WF 200x100x5.5x8,2716,82.4,22.2;WF 250x125x6x9,3766,104,27.9;H 150x150x7x10,4014,63.9,37.5;WF 300x150x6.5x9,4678,124,32.9;H 175x175x7.5x11,5121,75,43.8;WF 350x175x7x11,6314,147,39.5;H 200x200x8x12,6353,86.2,50.2;WF 400x200x8x13,8412,168,45.4;H 250x250x9x14,9218,108,62.9;H 300x300x10x15,11980,131,75.1;H 350x350x12x19,17390,152,88.4;H 400x400x13x21,21870,175,101'.split(';').map(x=>x.split(','));
+function rec(k){const v={};for(const n in V[k])v[n]=+V[k][n];const test=c=>M[k].run({...v,...c},(a,b,d,val)=>val);let o=[];
+if(k=='tekan')o=WF.map(([n,A,x,y])=>[n,{Ag:+A,rx:+x,ry:+y}]).sort((a,b)=>a[1].Ag-b[1].Ag).filter(c=>test(c[1]).ok).map(([n,c])=>[`${n} (rasio ${f(test(c).R)})`,c]);
+if(k=='baut'){for(const t of[...new Set([v.t,8,10,12,16,20])].filter(t=>t>=v.t).sort((a,b)=>a-b))for(let nr=2;nr<=6;nr++)for(const[d,Ab,dh]of[[16,201,18],[20,314,22],[22,380,24],[24,452,27],[27,573,30]]){const c={d,Ab,dh,t,nr,p:Math.max(v.p,3*d),e:Math.max(v.e,dh)},r=test(c);if(r.ok&&v.g>=3*d&&c.e>=v.emin&&v.b>2*dh&&v.g>dh)o.push([`${2*nr} baut M${d}, pelat ${t} mm, p ${c.p} mm, e ${c.e} mm (rasio ${f(r.R)})`,c])}o.sort((a,b)=>a[1].t-b[1].t||a[1].nr-b[1].nr||a[1].d-b[1].d)}
+if(k=='las')for(let w=v.t<=19?6:8;w<=v.t;w++){const L=Math.ceil(Math.max(v.Pu*1000/(1.2*v.pe*v.X*v.k*w),v.Pu*1000/(2*v.pv*.58*v.Fy*v.t),v.Pu*1000/(2*v.pvu*.58*v.Rp*v.Fu*v.t),4*w,38)/5)*5;if(test({w,L}).ok)o.push([`Kaki las ${w} mm, panjang ${L} mm per garis (rasio ${f(test({w,L}).R)})`,{w,L}])}
+return o.slice(0,3)}
+function recCard(k){const o=rec(k);return`<div class="card"><h2>Rekomendasi ${k=='tekan'?'profil penampang':k=='baut'?'baut dan pelat':'ukuran las'}</h2>${o.length?o.map((x,i)=>`<p>${i?'':'<b>Paling hemat: </b>'}${x[0]}<br><button class="btn" data-r="${i}">Pakai ukuran ini</button></p>`).join(''):'<p>Tidak ada ukuran dalam daftar yang memenuhi. Ubah geometri atau mutu bahan.</p>'}<small>${k=='tekan'?'Cek nilai Ag, rx, ry pada tabel profil pabrik. Kelangsingan elemen belum diperiksa.':k=='baut'?'Cek e_min pada Tabel 19 sesuai diameter lubang.':'Dibulatkan ke atas per 5 mm.'}</small></div>`}
+function out(){$('#ill').innerHTML=draw(tab);document.querySelectorAll('nav button').forEach(b=>{const q=M[b.dataset.k]&&calc(b.dataset.k);if(q)b.dataset.s=q.bad?'':q.ok?'ok':'no'});const r=calc(tab),open=document.querySelector('#out details')?.open;$('#out').innerHTML=r.bad?`<div class="verdict"><h2>Lengkapi input</h2>Isi angka lebih dari nol: ${esc(r.bad.join(', '))}</div>`:
+`<div class="verdict ${r.ok?'ok':'no'}"><h2>${r.ok?'MEMENUHI':'TIDAK MEMENUHI'}</h2>Rasio ${f(r.R)}. ${r.info}${gauge(r.R)}</div>${bars(r)}${recCard(tab)}
+<div class="card">${r.checks.map(c=>`<div class="${c[1]?'':'warn'}">${c[1]?'✔':'✘'} ${c[0]}</div>`).join('')}</div>
+<div class="card"><h2>Rumus utama</h2>${r.steps.filter(s=>KEY.test(s[0])).map(step).join('')}<details${open?' open':''}><summary style="cursor:pointer;padding-top:12px;font-weight:600">Lihat langkah perhitungan lainnya</summary>${r.steps.filter(s=>!KEY.test(s[0])).map(step).join('')}</details></div>`}
+function show(k){tab=k;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k==k));
+if(k=='lap'){$('#view').innerHTML=`<div class="card"><h2>Identitas laporan</h2>${Object.keys(id).map(n=>`<label>${n}<input data-id="${n}" value="${esc(id[n])}"></label>`).join('')}</div><div class="card"><h2>Unduh laporan</h2><p>Berisi input, rumus, substitusi, hasil, dan kesimpulan ketiga perhitungan.</p>${['pdf','docx','xlsx','csv'].map(x=>`<button class="btn" data-x="${x}">Unduh ${x=='docx'?'Word':x=='xlsx'?'Excel':x.toUpperCase()}</button>`).join('')}<p id="msg" role="status"></p></div><div class="card"><h2>Ringkasan</h2>${Object.keys(M).map(m=>{const r=calc(m);return`<p><b>${M[m].t}:</b> ${r.bad?'input belum lengkap':`${r.ok?'MEMENUHI':'TIDAK MEMENUHI'} (rasio ${f(r.R)})${r.checks.some(c=>!c[1])?'. Periksa: '+r.checks.filter(c=>!c[1]).map(c=>c[0]).join(', '):''}`}</p>`}).join('')}</div>`;return}
+$('#view').innerHTML=`<div class="card ill" id="ill"></div><div class="grid"><section class="card"><h2>Masukkan data</h2><small>${M[k].note}</small>${M[k].in.map(([n,l,u])=>`<label><span>${l}<small>${u}</small></span><input type="number" step="any" data-n="${n}" value="${esc(V[k][n])}">${slider(k,n,u)}</label>`).join('')}<button class="btn" data-a="ex">Isi contoh soal</button><button class="btn" data-a="clr">Kosongkan</button></section><section id="out" aria-live="polite"></section></div>`;out()}
+function report(){const rows=[['SIMPULBAJA - LAPORAN PERHITUNGAN STRUKTUR BAJA JEMBATAN'],...Object.entries(id)],S=[],sum=[['Perhitungan','Pu (kN)','Kapasitas (kN)','Rasio','Kesimpulan']];
+for(const k in M){const r=calc(k),b=[['Parameter','Nilai','Satuan'],...M[k].in.map(([n,l,u])=>[l,V[k][n],u])],c=r.bad?[['Input belum lengkap']]:[['Langkah','Rumus','Substitusi','Hasil','Acuan'],...r.steps];let e=[['Uraian','Keterangan'],['Status','BELUM DAPAT DISIMPULKAN (input belum lengkap)']];
+if(r.bad)sum.push([M[k].t,V[k].Pu,'-','-','BELUM LENGKAP']);else{const Pu=+V[k].Pu,C=Math.min(...r.caps.map(x=>x[1])),st=r.ok?'MEMENUHI':'TIDAK MEMENUHI',fail=r.checks.filter(x=>!x[1]).map(x=>x[0]),o=rec(k);
+e=[['Uraian','Keterangan'],['STATUS',st],['Kekuatan',`Pu = ${f(Pu)} kN; kapasitas = ${f(C)} kN; ${Pu<=C?'sisa kapasitas':'kekurangan'} ${f(Math.abs(C-Pu))} kN; rasio ${f(r.R)} (${r.R<=1?'≤':'>'} 1,0)`],['Penentu',r.info],...r.checks.map(x=>[x[0],x[1]?'MEMENUHI':'TIDAK MEMENUHI']),['Penjelasan',r.ok?`${M[k].t} aman terhadap seluruh pemeriksaan pada tabel ini.`:`${M[k].t} belum aman karena tidak lolos: ${fail.join(', ')}.`],...(o.length?o.map((x,i)=>[`Rekomendasi ${i+1}`,x[0]]):[['Rekomendasi','Tidak ada ukuran dalam daftar yang cocok']])];
+sum.push([M[k].t,f(Pu),f(C),f(r.R),st])}
+S.push({t:M[k].t,b,c,e})}
+return{rows,S,sum,note:'Basis rumus: SNI 9393:2025 (status "Proses" pada Laporan Kinerja BSN 2025). Untuk latihan kuliah.'}}
+const make={
+pdf(R){const d=new jspdf.jsPDF(),a=s=>String(s).replace(/φ/g,'phi').replace(/π/g,'pi').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/−|–/g,'-').replace(/→/g,'->').replace(/[⌈⌉]/g,'|');let y=14;
+R.rows.forEach((r,i)=>{d.setFontSize(i?10:14);d.text(a(r.join(': ')),14,y);y+=i?5:8});
+const T=m=>{d.autoTable({startY:y,head:[m[0].map(a)],body:m.slice(1).map(r=>r.map(a)),styles:{fontSize:8},headStyles:{fillColor:[30,84,112]}});y=d.lastAutoTable.finalY+4};
+const tx=s=>{const l=d.splitTextToSize(a(s),180);if(y+l.length*5>285){d.addPage();y=14}d.setFontSize(10);d.text(l,14,y+3);y+=l.length*5+4};
+R.S.forEach(s=>{tx(s.t.toUpperCase());T(s.b);T(s.c);tx('Kesimpulan '+s.t);T(s.e)});tx('KESIMPULAN AKHIR');T(R.sum);tx(R.note);return d.output('blob')},
+docx(R){const D=docx,p=(t,h)=>new D.Paragraph({text:String(t),heading:h}),T=m=>new D.Table({width:{size:100,type:'pct'},rows:m.map(r=>new D.TableRow({children:r.map(c=>new D.TableCell({children:[p(c)]}))}))});
+return D.Packer.toBlob(new D.Document({sections:[{children:[p(R.rows[0][0],D.HeadingLevel.TITLE),...R.rows.slice(1).map(r=>p(r.join(': '))),...R.S.flatMap(s=>[p(s.t,D.HeadingLevel.HEADING_1),T(s.b),p(''),T(s.c),p('Kesimpulan '+s.t,D.HeadingLevel.HEADING_2),T(s.e)]),p('Kesimpulan akhir',D.HeadingLevel.HEADING_1),T(R.sum),p(R.note)]}]}))},
+xlsx(R){const w=XLSX.utils.book_new(),line={style:'thin',color:{rgb:'8FC9DC'}},all={top:line,bottom:line,left:line,right:line};
+const sheet=(name,title,blocks,widths)=>{const s={},merges=[],n=widths.length;let y=0;
+const put=(x,v,st)=>{s[XLSX.utils.encode_cell({r:y,c:x})]={v,t:typeof v=='number'?'n':'s',s:{alignment:{vertical:'top',wrapText:true},...st}}};
+const band=(text,fill,color,size)=>{for(let x=0;x<n;x++)put(x,x?'':text,{font:{bold:true,sz:size,color:{rgb:color}},fill:{fgColor:{rgb:fill}},alignment:{horizontal:'center',vertical:'center',wrapText:true}});merges.push({s:{r:y,c:0},e:{r:y,c:n-1}});y++};
+band(title,'1E5470','FFFFFF',14);y++;
+for(const[head,m,wide]of blocks){band(head,'D1ECFF','1E5470',12);m.forEach((row,i)=>{row.forEach((v,x)=>{const bad=/^TIDAK/.test(v),good=v==='MEMENUHI';put(x,v,{border:all,...(i?{}:{font:{bold:true,color:{rgb:'FFFFFF'}},fill:{fgColor:{rgb:'34729C'}}}),...(i&&(bad||good)?{font:{bold:true,color:{rgb:bad?'A63D36':'17705B'}},fill:{fgColor:{rgb:bad?'FBE3E1':'DFF3EC'}}}:{})})});
+if(wide){for(let x=row.length;x<n;x++)put(x,'',{border:all});if(n>2)merges.push({s:{r:y,c:1},e:{r:y,c:n-1}})}y++});y++}
+s['!ref']=XLSX.utils.encode_range({s:{r:0,c:0},e:{r:y,c:n-1}});s['!merges']=merges;s['!cols']=widths.map(wch=>({wch}));XLSX.utils.book_append_sheet(w,s,name)};
+sheet('Ringkasan',R.rows[0][0],[['Identitas',[['Data','Isian'],...R.rows.slice(1)]],['Kesimpulan akhir',R.sum],['Catatan',[['Data','Keterangan'],['Dasar',R.note]],true]],[24,18,20,12,22]);
+R.S.forEach(s=>sheet(s.t,s.t.toUpperCase(),[['A. Data input',s.b.map((r,i)=>i&&r[1]!==''&&isFinite(r[1])?[r[0],+r[1],r[2]]:r)],['B. Perhitungan',s.c],['C. Kesimpulan',s.e,true]],[34,40,44,18,16]));
+return XLSX.write(w,{type:'array',bookType:'xlsx'})},
+csv(R){const id_=v=>String(v).replace(/^(-?\d+)\.(\d+)$/,'$1,$2'),num=m=>m.map((r,i)=>[i?i:'No',...r]);
+const m=[[R.rows[0][0]],[],...R.rows.slice(1),[],['KESIMPULAN AKHIR'],...num(R.sum),...R.S.flatMap((s,i)=>[[],[],[`${i+1}. ${s.t.toUpperCase()}`],[],['A. DATA INPUT'],...num(s.b.map(r=>[r[0],id_(r[1]),r[2]])),[],['B. PERHITUNGAN'],...num(s.c),[],['C. KESIMPULAN'],...s.e]),[],['Catatan',R.note]];
+return'\ufeff'+m.map(r=>Array.from({length:6},(_,i)=>{let c=String(r[i]??'');if(/^[=+@]/.test(c))c="'"+c;return'"'+c.replace(/"/g,'""')+'"'}).join(';')).join('\r\n')}};
+async function save(x){const m=$('#msg');try{m.textContent='Menyiapkan berkas…';const data=await make[x](report()),filename='Laporan_SimpulBaja.'+x;
+if(dl)await dl.save({filename,data});else{const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.download=filename;a.click()}m.textContent='Unduhan diproses: '+filename}
+catch(e){m.textContent=e.code=='declined'?'Unduhan dibatalkan.':'Unduhan gagal. Coba format lain atau muat ulang halaman.'}}
+$('nav').innerHTML=[...Object.entries(M).map(([k,m])=>[k,m.t]),['lap','Laporan']].map(([k,t])=>`<button role="tab" data-k="${k}">${t}</button>`).join('');
+document.addEventListener('click',e=>{const d=e.target.dataset;if(d.k)show(d.k);if(d.x)save(d.x);if(d.r){Object.assign(V[tab],rec(tab)[d.r][1]);show(tab)}if(d.a){V[tab]=Object.fromEntries(M[tab].in.map(i=>[i[0],d.a=='ex'?i[3]:'']));show(tab)}});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.n){V[tab][d.n]=e.target.value;document.querySelectorAll(`[data-n="${d.n}"]`).forEach(x=>{if(x!==e.target)x.value=e.target.value});out()}if(d.id)id[d.id]=e.target.value});
+show(tab);window.claude?.use?.('downloads').then(x=>dl=x);
+</script><script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js')</script></body></html>
